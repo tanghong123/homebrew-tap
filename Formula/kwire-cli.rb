@@ -1,15 +1,28 @@
 class KwireCli < Formula
   desc "Terminal UI and CLI for downloading reading lists from Library Genesis"
   homepage "https://github.com/tanghong123/kwire"
-  url "https://github.com/tanghong123/kwire/archive/refs/tags/v2.6.0.tar.gz"
-  sha256 "5f2296ea8e644683f8b087cf895066d8d0dbd56136988897b2fb7b0be2fa0ade"
+  # kwire's source repository is private, so its release files are copied to this public tap's
+  # Releases (tag kwire-<version>) and the formula installs the prebuilt universal binary.
+  # kwire's homebrew-bump workflow does the copy and the bump.
+  url "https://github.com/tanghong123/homebrew-tap/releases/download/kwire-2.6.0/kwire-universal-apple-darwin"
+  version "2.6.0"
+  sha256 "e538be8b505cb44655d287c59f9f06fe7f98aadabf254e0094650542f0d41f11"
   license "MIT"
-  head "https://github.com/tanghong123/kwire.git", branch: "main"
 
-  depends_on "rust" => :build
+  # Building from source needs access to the private repository.
+  head do
+    url "https://github.com/tanghong123/kwire.git", branch: "main"
+    depends_on "rust" => :build
+  end
+
+  depends_on :macos
 
   def install
-    system "cargo", "install", *std_cargo_args(path: "crates/tui")
+    if build.head?
+      system "cargo", "install", *std_cargo_args(path: "crates/tui")
+    else
+      bin.install "kwire-universal-apple-darwin" => "kwire"
+    end
   end
 
   test do

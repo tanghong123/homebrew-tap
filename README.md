@@ -25,8 +25,8 @@ brew tap tanghong123/tap
 ## Formulae
 
 - **[kwire-cli](https://github.com/tanghong123/kwire)** — the same reading-list
-  and series downloader as a terminal UI (`kwire`) plus CLI. Builds from source
-  with Rust.
+  and series downloader as a terminal UI (`kwire`) plus CLI. A prebuilt universal
+  binary; `--HEAD` builds from source with Rust and needs access to kwire's repository.
   ```bash
   brew install tanghong123/tap/kwire-cli
   ```
