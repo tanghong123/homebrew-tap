@@ -1,8 +1,8 @@
 class Rowt < Formula
   desc "Split traffic three ways on macOS alongside a corporate VPN"
   homepage "https://github.com/tanghong123/rowt"
-  url "https://github.com/tanghong123/rowt/archive/refs/tags/v3.11.4.tar.gz"
-  sha256 "e344b15538b902c015b49833238c50f0994e0ad46c75eb6a04c92490ad020368"
+  url "https://github.com/tanghong123/rowt/archive/refs/tags/v3.12.0.tar.gz"
+  sha256 "e25aa7b2504c63f236ac6d0622245b004030cf70a8aa27b5396c84888e387fe6"
   license "MIT"
 
   depends_on "jq"
@@ -17,13 +17,13 @@ class Rowt < Formula
   # on Intel we still build it from source.
   on_arm do
     resource "rowt-monitor" do
-      url "https://github.com/tanghong123/rowt/releases/download/v3.11.4/rowt-monitor-aarch64-apple-darwin.tar.gz"
-      sha256 "75505dfa15c3cb54ebd3dfb3cff3c07a2f4a4cde8435aebd8e3035b2f6e6d353"
+      url "https://github.com/tanghong123/rowt/releases/download/v3.12.0/rowt-monitor-aarch64-apple-darwin.tar.gz"
+      sha256 "75f89120de11356b1bcc8f152a6e3499646f2c4fffc11c54b8f2e59ea78ac2d8"
     end
-    # The PINNED engine (SINGBOX_VERSION in bin/rowt). Bundling it means a brew
-    # install never inherits whatever version brew's own sing-box floats to — a
-    # `brew upgrade sing-box` to 1.14.x once swapped the CPU-spinning engine under
-    # rowt. Keep this url/sha256 in step with SINGBOX_VERSION on every bump.
+    # The PINNED engine (pinned_version in rowt's crates/rowt-cli/src/fetch.rs).
+    # Bundling it means a brew install never inherits whatever version brew's own
+    # sing-box floats to — a `brew upgrade sing-box` to 1.14.x once swapped the
+    # CPU-spinning engine under rowt. Keep this url/sha256 in step with the pin.
     resource "sing-box" do
       url "https://github.com/SagerNet/sing-box/releases/download/v1.13.14/sing-box-1.13.14-darwin-arm64.tar.gz"
       sha256 "73e8967b0fc08e17bce4263ca56ebc394822401a16497a1c4e02316c888202ab"
@@ -69,28 +69,26 @@ class Rowt < Formula
       # the TUI *and* its traffic-metrics collector sidecar (both prebuilt)
       resource("rowt-monitor").stage do
         (libexec/"bin").install "rowt-monitor", "rowt-collector"
-        # Inert unless a shadow comparison is switched on (see caveats).
+        # Nothing installed runs these since the shell went (3.12.0); the
+        # asset still carries them.
         (libexec/"bin").install "rowt-render", "rowt-watch-tick"
-        # The Rust port of the CLI. NOT optional since 3.3.7: bin/rowt runs
-        # it for every ported helper (`rowt-rs _py …`, `rowt-rs _splitter`),
-        # which is what let python@3.12 leave the dependency list. Also
-        # symlinked as `rowt-rust` to be run side by side with the shell.
+        # rowt itself: since 3.12.0 bin/rowt is only the front door that
+        # starts it.
         (libexec/"bin").install "rowt-rs"
       end
       bin.install_symlink libexec/"bin/rowt-monitor"
-      bin.install_symlink libexec/"bin/rowt-rs" => "rowt-rust"
     elsif File.directory?("rowt-monitor")
       cd "rowt-monitor" do
         system "cargo", "install", *std_cargo_args(root: libexec, path: ".")
       end
-      # rowt-rs is REQUIRED, not a companion: bin/rowt runs it for every ported
-      # helper. Without it the shell falls back to config/*.py, and python@3.12
-      # is no longer declared — so an Intel install that skipped this would fail
-      # on `server add` with "python3 not found". The sidecars (collector,
-      # render, watch-tick) stay Apple-Silicon-only; they are opt-in shadows.
+      # rowt itself: since 3.12.0 bin/rowt is only the front door that starts
+      # it. Its build reads the version from ../../bin/rowt, which
+      # `libexec.install "bin"` above has moved away, so link it back for the
+      # build: without it rowt-rs says it is 0.0.0. The collector, render and
+      # watch-tick binaries stay Apple-Silicon-only.
+      (buildpath/"bin").install_symlink libexec/"bin/rowt"
       system "cargo", "install", *std_cargo_args(root: libexec, path: "crates/rowt-cli")
       bin.install_symlink libexec/"bin/rowt-monitor"
-      bin.install_symlink libexec/"bin/rowt-rs" => "rowt-rust"
     end
 
     bin.install_symlink libexec/"bin/rowt"
@@ -162,14 +160,11 @@ class Rowt < Formula
       when the new rowt changed its config; `rowt status` says so until then.
       Without the watchdog, or to apply it now:  rowt reload
     EOS
-    # Both architectures: since 3.9.0 `rowt` runs rowt-rs, which the arm branch
-    # pours and the Intel branch builds, so the way back applies to every install.
+    # Both architectures: the shell version went in 3.12.0.
     s += <<~EOS
 
-      `rowt` runs its Rust CLI (rowt-rs, also on PATH as `rowt-rust`) since 3.9.0.
-      If a command misbehaves, `ROWT_IMPL=bash rowt <command>` runs the shell
-      version; `ROWT_IMPL=bash rowt watch refresh` puts the watchdog on it too,
-      and `ROWT_IMPL=rust rowt watch refresh` moves it back.
+      Since 3.12.0 rowt is its Rust CLI alone: `ROWT_IMPL=bash` does nothing
+      now, and `rowt` is the one command (`rowt-rust` is gone).
     EOS
     # post_install deliberately leaves the watchdog LaunchAgent alone (see
     # post_install): the running agent already runs the new binary through its
@@ -187,14 +182,11 @@ class Rowt < Formula
   end
 
   test do
-    assert_match "rowt 3.11.4", shell_output("#{bin}/rowt version")
-    # The port bakes its version from bin/rowt at BUILD time, so a mismatch
-    # here means the prebuilt asset and the source tarball came from different
-    # commits — which is exactly the mistake worth catching before a user does.
-    # No longer arm-only: since 3.3.7 the Intel branch builds rowt-rs too,
-    # because bin/rowt needs it and python@3.12 is no longer there to fall back
-    # on. If that build path is broken, this is what says so.
-    assert_match "rowt 3.11.4", shell_output("#{bin}/rowt-rust version")
+    # `rowt version` is answered by rowt-rs, which bakes its version from
+    # bin/rowt at BUILD time. A mismatch here means the prebuilt asset and the
+    # source tarball came from different commits, or that an Intel build could
+    # not read bin/rowt — exactly the mistakes worth catching before a user does.
+    assert_match "rowt 3.12.0", shell_output("#{bin}/rowt version")
     # The pinned engine ships in the bottle now, not via a floating brew sing-box.
     # Assert it is present and IS the pin, so a bad resource sha/version fails here
     # rather than at a user's first render.
