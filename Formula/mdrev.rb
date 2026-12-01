@@ -3,8 +3,8 @@ class Mdrev < Formula
   homepage "https://github.com/tanghong123/homebrew-tap"
   # Prebuilt bundle: the CLI and engine compiled into one file plus the viewer's
   # built assets. It runs ON node rather than embedding one.
-  url "https://github.com/tanghong123/homebrew-tap/releases/download/mdrev-1.1.93/mdrev-1.1.93-macos.tar.gz"
-  sha256 "eafd46e2a425b64ce52813446572f2c317da5cb1cba33c8e1a1d85fea1409615"
+  url "https://github.com/tanghong123/homebrew-tap/releases/download/mdrev-1.1.94/mdrev-1.1.94-macos.tar.gz"
+  sha256 "a8045d23c492a3befd550442c3cb8f8bcdb7b1c3b9882558449ac432431c4d0d"
   license all_of: ["MIT", "OFL-1.1"]
 
   depends_on :macos
