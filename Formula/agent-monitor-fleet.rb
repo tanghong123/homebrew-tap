@@ -1,29 +1,29 @@
 class AgentMonitorFleet < Formula
   desc "SSH tunnels to several machines' agent-monitor, for the Agent Monitor Mac app"
   homepage "https://github.com/tanghong123/claude-replay"
-  version "1.611.0"
+  version "1.612.0"
   license "MIT"
   head "https://github.com/tanghong123/claude-replay.git", branch: "main"
 
   on_macos do
     on_arm do
-      url "https://github.com/tanghong123/claude-replay/releases/download/v1.611.0/agent-monitor-fleet-aarch64-apple-darwin.tar.gz"
-      sha256 "5d74cce021ce8a0f622f8ee78c65efeb5ad0ec2db009cabfb6f04b19355c09a9"
+      url "https://github.com/tanghong123/claude-replay/releases/download/v1.612.0/agent-monitor-fleet-aarch64-apple-darwin.tar.gz"
+      sha256 "cec2016c8cb88c4217127959f9790c064872653a676c40e4a1965ea93426a7ca"
     end
     on_intel do
-      url "https://github.com/tanghong123/claude-replay/releases/download/v1.611.0/agent-monitor-fleet-x86_64-apple-darwin.tar.gz"
-      sha256 "75b548fc729f16e095f0fa48d3ce48d7575f0c390858b1153d4093b5b9512eb9"
+      url "https://github.com/tanghong123/claude-replay/releases/download/v1.612.0/agent-monitor-fleet-x86_64-apple-darwin.tar.gz"
+      sha256 "72579cb608405b1c98714e030e337560d41577e9bedddf77571ac838d652c902"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/tanghong123/claude-replay/releases/download/v1.611.0/agent-monitor-fleet-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "27cb3e4ae0ff3a267b7d986f9381f77a2dd8505e544841e013cbaf6e368cb48f"
+      url "https://github.com/tanghong123/claude-replay/releases/download/v1.612.0/agent-monitor-fleet-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "5179e825b7e78522d9b4e9aed94ae79e7757032d7f86b30741bc39b9e282426b"
     end
     on_intel do
-      url "https://github.com/tanghong123/claude-replay/releases/download/v1.611.0/agent-monitor-fleet-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "4a2c6cafeb6ab13095f8344d4efade7c38098ffbf4f744fdae9cdfd1dcdb72dc"
+      url "https://github.com/tanghong123/claude-replay/releases/download/v1.612.0/agent-monitor-fleet-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "5afad425cdc827f564f8d4a7c6bf519a93e5cc289bfeb2144cfcc4896b7f88c3"
     end
   end
 
