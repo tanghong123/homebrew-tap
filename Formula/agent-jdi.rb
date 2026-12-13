@@ -1,30 +1,30 @@
 class AgentJdi < Formula
   desc "Supervise unattended AI-agent (Claude, Codex) runs and follow them live"
   homepage "https://github.com/tanghong123/claude-replay"
-  version "1.653.0"
+  version "1.654.0"
   license "MIT"
   head "https://github.com/tanghong123/claude-replay.git", branch: "main"
   depends_on "tanghong123/tap/agent-replay"
 
   on_macos do
     on_arm do
-      url "https://github.com/tanghong123/claude-replay/releases/download/v1.653.0/agent-jdi-aarch64-apple-darwin.tar.gz"
-      sha256 "3b1e7792d33e30ed7953faafe88bea438a539c0a16ca28ea00102775e1be8ed5"
+      url "https://github.com/tanghong123/claude-replay/releases/download/v1.654.0/agent-jdi-aarch64-apple-darwin.tar.gz"
+      sha256 "ca11a0ed2f6237e03dd2033265e80879367501aa517e14af1ae92cfa1b07ed24"
     end
     on_intel do
-      url "https://github.com/tanghong123/claude-replay/releases/download/v1.653.0/agent-jdi-x86_64-apple-darwin.tar.gz"
-      sha256 "ba45261475f68d9447d8d067df65b8c3ed258ba256db1870b55a0210a26e86f8"
+      url "https://github.com/tanghong123/claude-replay/releases/download/v1.654.0/agent-jdi-x86_64-apple-darwin.tar.gz"
+      sha256 "11bd3de10e039b41e74c370cdabd0a7226cfc97989b5d0b196f42f1bbd1c2739"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/tanghong123/claude-replay/releases/download/v1.653.0/agent-jdi-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "551cb75d062d2d16c0417c2bfd24adedda1080e8e1c251364657141d21b38d62"
+      url "https://github.com/tanghong123/claude-replay/releases/download/v1.654.0/agent-jdi-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "431b93a844b627ba47c40f88d8922d0842949dc91124d8b1d1600075bcc11bcb"
     end
     on_intel do
-      url "https://github.com/tanghong123/claude-replay/releases/download/v1.653.0/agent-jdi-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "e9934f1f2870f14c359a9790394c06303fb24ff830a4e8f6014f2ccaafbbbe22"
+      url "https://github.com/tanghong123/claude-replay/releases/download/v1.654.0/agent-jdi-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "b14bc6355eb3a24a7fca8fe687104100fe8b7bfdd93c349ce1c8ff03fd574a41"
     end
   end
 
