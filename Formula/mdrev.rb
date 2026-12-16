@@ -2,13 +2,33 @@ class Mdrev < Formula
   desc "Review Markdown like code: git-history redlines with blame and notes"
   homepage "https://github.com/tanghong123/homebrew-tap"
   # Prebuilt bundle: the CLI and engine compiled into one file plus the viewer's
-  # built assets. It runs ON node rather than embedding one.
-  url "https://github.com/tanghong123/homebrew-tap/releases/download/mdrev-1.1.99/mdrev-1.1.99-macos.tar.gz"
-  sha256 "2c366ba6e6fcfd15115469d609c0941ab63e3aed9d2da8091f59c5f18a9f72c3"
+  # built assets, and the node it runs on: Node 24, the version its tests run
+  # on, at libexec/node/bin/node. So it depends on no node of Homebrew's.
+  #
+  # One package per CPU, each carrying Node's own build for it; Homebrew
+  # installs the one for the machine. `brew tap` reads every formula as every
+  # OS and architecture, and a formula with no url on one of them makes the
+  # whole tap untappable, so the default below is the Apple-silicon package, the
+  # macOS blocks name each CPU's, and the macOS requirement refuses the rest.
+  # The version is said outright: read from "…-macos-arm64.tar.gz" it is "64".
+  url "https://github.com/tanghong123/homebrew-tap/releases/download/mdrev-1.1.100/mdrev-1.1.100-macos-arm64.tar.gz"
+  version "1.1.100"
+  sha256 "7bf1e3a9b3a010ff6aa3bbfac8577d2e873337854b893a20ddbf43c3287cf76c"
   license all_of: ["MIT", "OFL-1.1"]
 
-  depends_on :macos
-  depends_on "node"
+  # macOS only, Ventura or later: Node 24's own builds run on macOS 13.5 or later
+  depends_on macos: :ventura
+
+  on_macos do
+    on_arm do
+      url "https://github.com/tanghong123/homebrew-tap/releases/download/mdrev-1.1.100/mdrev-1.1.100-macos-arm64.tar.gz"
+      sha256 "7bf1e3a9b3a010ff6aa3bbfac8577d2e873337854b893a20ddbf43c3287cf76c"
+    end
+    on_intel do
+      url "https://github.com/tanghong123/homebrew-tap/releases/download/mdrev-1.1.100/mdrev-1.1.100-macos-x64.tar.gz"
+      sha256 "d9568bb5a511e376fe699e02e5922e43eafc5ba0b4aaacc8276eb01fe0441331"
+    end
+  end
 
   def install
     # keep the tree intact — each program resolves its vendored shiki and the
@@ -17,16 +37,14 @@ class Mdrev < Formula
     # `mdrev` ROUTES; it is not a viewer. The tarball's dispatcher sends a
     # document to the viewer (mdrev-v2.js) and the installation's own commands
     # (the skill, the Finder app, mdrev://, device pairing) to mdrev.js. So the
-    # command is a wrapper around it, carrying two things the plain launchers
-    # below do not need:
-    #   - the dispatcher's own marker line, which `mdrev --install-finder-app`
-    #     looks for in the launcher on PATH before baking it into a droplet;
-    #   - node by absolute path, because a droplet runs `do shell script`, whose
-    #     PATH is /usr/bin:/bin and nothing else, so brew's node is not on it.
+    # command is a wrapper around it, carrying the dispatcher's own marker line,
+    # which `mdrev --install-finder-app` looks for in the launcher on PATH before
+    # baking it into a droplet. It names no node: the dispatcher runs the one
+    # the release carries (libexec/node/bin/node), also from a droplet, whose
+    # `do shell script` has /usr/bin:/bin on PATH and nothing else.
     (bin/"mdrev").write <<~SH
       #!/bin/bash
       # mdrev-dispatch — this command routes to the viewer or the installation's commands
-      export MDREV_NODE="#{formula_opt_bin("node")}/node"
       exec "#{libexec}/mdrev" "$@"
     SH
     chmod 0755, bin/"mdrev"
@@ -40,7 +58,7 @@ class Mdrev < Formula
 
       (bin/name).write <<~SH
         #!/bin/bash
-        exec "#{formula_opt_bin("node")}/node" "#{libexec}/#{entry}" "$@"
+        exec "#{libexec}/#{name}" "$@"
       SH
       chmod 0755, bin/name
     end
@@ -48,6 +66,13 @@ class Mdrev < Formula
 
   def caveats
     <<~EOS
+      mdrev carries its own node (Node 24, the version its tests run on, built
+      for this Mac's CPU; it needs macOS 13.5 or later) and runs on no other,
+      so it no longer needs Homebrew's. If Homebrew installed node only for
+      mdrev, its next cleanup removes it; if you use node yourself, keep it
+      with:
+        brew tab --installed-on-request node
+
       mdrev shells out to the system git for history, so git must be on PATH.
       A file outside any repository still opens, as a plain viewer.
 
@@ -108,6 +133,11 @@ class Mdrev < Formula
   end
 
   test do
-    assert_match "mdrev", shell_output("#{bin}/mdrev --help")
+    assert_match(/^v24\./, shell_output("#{libexec}/node/bin/node --version"))
+    # no node on PATH: the command runs on the node it carries
+    with_env(PATH: "/usr/bin:/bin") do
+      assert_match "mdrev", shell_output("#{bin}/mdrev --help")
+      assert_match version.to_s, shell_output("#{bin}/mdrev --version")
+    end
   end
 end
