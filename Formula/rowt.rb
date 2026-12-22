@@ -1,8 +1,8 @@
 class Rowt < Formula
   desc "Split traffic three ways on macOS alongside a corporate VPN"
   homepage "https://github.com/tanghong123/rowt"
-  url "https://github.com/tanghong123/rowt/archive/refs/tags/v3.12.7.tar.gz"
-  sha256 "312bbe182a790b84032c480e1e395b864ba074f2e9b21f7e8b9401983c0bbcaa"
+  url "https://github.com/tanghong123/rowt/archive/refs/tags/v3.12.8.tar.gz"
+  sha256 "c3f191bc63b5e33e41274e58ac441254b4032c58c29564f2be542ef22661e9ec"
   license "MIT"
 
   depends_on "jq"
@@ -17,8 +17,8 @@ class Rowt < Formula
   # on Intel we still build it from source.
   on_arm do
     resource "rowt-monitor" do
-      url "https://github.com/tanghong123/rowt/releases/download/v3.12.7/rowt-monitor-aarch64-apple-darwin.tar.gz"
-      sha256 "c72807ecdfe7465d261fea308773c0389f78cc64a1e535c22b22f45343951b74"
+      url "https://github.com/tanghong123/rowt/releases/download/v3.12.8/rowt-monitor-aarch64-apple-darwin.tar.gz"
+      sha256 "c9709c40c82ff18da32ba41bb036406d519874480d0c38f5cbcfc07035218171"
     end
     # The PINNED engine (pinned_version in rowt's crates/rowt-cli/src/fetch.rs).
     # Bundling it means a brew install never inherits whatever version brew's own
@@ -186,7 +186,7 @@ class Rowt < Formula
     # bin/rowt at BUILD time. A mismatch here means the prebuilt asset and the
     # source tarball came from different commits, or that an Intel build could
     # not read bin/rowt — exactly the mistakes worth catching before a user does.
-    assert_match "rowt 3.12.7", shell_output("#{bin}/rowt version")
+    assert_match "rowt 3.12.8", shell_output("#{bin}/rowt version")
     # The pinned engine ships in the bottle now, not via a floating brew sing-box.
     # Assert it is present and IS the pin, so a bad resource sha/version fails here
     # rather than at a user's first render.
