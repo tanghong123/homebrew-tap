@@ -1,6 +1,6 @@
 cask "kwire" do
-  version "2.6.3"
-  sha256 "985c2a8d5abb3154f9edba85226026184e3183985707b55fc9ab7b2db7747bea"
+  version "2.7.0"
+  sha256 "2037b351a861150c8a54f9b3f93f9984a203294c0684b58994b7613a1737e0a6"
 
   # Copied from kwire's (private) release to this public tap's Releases, as Crux's are.
   url "https://github.com/tanghong123/homebrew-tap/releases/download/kwire-#{version}/Kwire_universal.app.tar.gz"
