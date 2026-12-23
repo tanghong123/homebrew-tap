@@ -4,9 +4,9 @@ class KwireCli < Formula
   # kwire's source repository is private, so its release files are copied to this public tap's
   # Releases (tag kwire-<version>) and the formula installs the prebuilt universal binary.
   # kwire's homebrew-bump workflow does the copy and the bump.
-  url "https://github.com/tanghong123/homebrew-tap/releases/download/kwire-2.6.2/kwire-universal-apple-darwin"
-  version "2.6.2"
-  sha256 "93c076971de41562667ec4acab8905abce0c95a0907f8ff256fe9f35d2195d2f"
+  url "https://github.com/tanghong123/homebrew-tap/releases/download/kwire-2.6.3/kwire-universal-apple-darwin"
+  version "2.6.3"
+  sha256 "98eaa7bc07741c22e7dc51c2e3f08b6facb6c719fec7c934016e975f453c56b0"
   license "MIT"
 
   # Building from source needs access to the private repository.
