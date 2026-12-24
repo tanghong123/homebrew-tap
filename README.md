@@ -21,6 +21,25 @@ brew tap tanghong123/tap
   ```bash
   brew install --cask tanghong123/tap/kwire
   ```
+<!-- agent-monitor-app: written by its release step -->
+- **[agent-monitor-app](https://github.com/tanghong123/claude-replay)** — Agent
+  Monitor as a Mac app: watch and answer your coding agents' sessions, on this Mac
+  and on others. Signed & notarized universal build; requires macOS Tahoe (26) or
+  newer. Agent Monitor itself, which the app connects to, is installed apart on each
+  computer your agents run on: `brew install tanghong123/tap/agent-monitor`.
+  ```bash
+  brew install --cask tanghong123/tap/agent-monitor-app
+  ```
+  If you have a cask of the same name from another tap, `brew upgrade` keeps taking it
+  from that one. To move to this tap, uninstall it, then install it by its full name
+  (without `--zap`, so what the app has saved stays):
+  ```bash
+  brew uninstall --cask agent-monitor-app
+  brew install --cask tanghong123/tap/agent-monitor-app
+  ```
+  `brew upgrade` takes it from here afterwards. While both taps are there, always
+  install it by the full name: Homebrew refuses the short one.
+<!-- /agent-monitor-app -->
 
 ## Formulae
 
