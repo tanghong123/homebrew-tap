@@ -1,29 +1,29 @@
 class AgentReplay < Formula
   desc "Interactive, read-only viewer for Claude Code session transcripts"
   homepage "https://github.com/tanghong123/claude-replay"
-  version "1.716.0"
+  version "1.717.0"
   license "MIT"
   head "https://github.com/tanghong123/claude-replay.git", branch: "main"
 
   on_macos do
     on_arm do
-      url "https://github.com/tanghong123/claude-replay/releases/download/v1.716.0/agent-replay-aarch64-apple-darwin.tar.gz"
-      sha256 "baebf8a4986404076cad1e10dd75960390e40120bf24886ac9f55c25e9e9110e"
+      url "https://github.com/tanghong123/claude-replay/releases/download/v1.717.0/agent-replay-aarch64-apple-darwin.tar.gz"
+      sha256 "af350e9b87cefe4e66e291097600eb32f50c74ff79738efe4be72cffc8162089"
     end
     on_intel do
-      url "https://github.com/tanghong123/claude-replay/releases/download/v1.716.0/agent-replay-x86_64-apple-darwin.tar.gz"
-      sha256 "c1ce6953a6630af16f969d2552bb3b4011c69e39c1aac37e2da6c4e03c281d65"
+      url "https://github.com/tanghong123/claude-replay/releases/download/v1.717.0/agent-replay-x86_64-apple-darwin.tar.gz"
+      sha256 "65534e8a23a4380c88e9f2457f43925279b7a026fd2db6695080595e359c5ea9"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/tanghong123/claude-replay/releases/download/v1.716.0/agent-replay-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "58befe813a0ad56fc4467f5a2a7a2cd490ef2c7f992a727dfd89c468c310455c"
+      url "https://github.com/tanghong123/claude-replay/releases/download/v1.717.0/agent-replay-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "9c56ef0cebcdd9cfbf310d7bfafbb72bddd4857f781662797734e0137ddb61ff"
     end
     on_intel do
-      url "https://github.com/tanghong123/claude-replay/releases/download/v1.716.0/agent-replay-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "bcd937adedd62aba57eb32c764ee63ab5a58a428a3b4c3288cb94710627f8a94"
+      url "https://github.com/tanghong123/claude-replay/releases/download/v1.717.0/agent-replay-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "ed461426fbb9388fbb317f35e0b84d551c2f3d222f91776e93621942a99b98d3"
     end
   end
 
