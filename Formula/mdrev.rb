@@ -11,9 +11,9 @@ class Mdrev < Formula
   # whole tap untappable, so the default below is the Apple-silicon package, the
   # macOS blocks name each CPU's, and the macOS requirement refuses the rest.
   # The version is said outright: read from "…-macos-arm64.tar.gz" it is "64".
-  url "https://github.com/tanghong123/homebrew-tap/releases/download/mdrev-1.1.105/mdrev-1.1.105-macos-arm64.tar.gz"
-  version "1.1.105"
-  sha256 "504d4920f065270d755515c1e5d9a964d2f891fa48edbce58eb219f6893a78e9"
+  url "https://github.com/tanghong123/homebrew-tap/releases/download/mdrev-1.1.106/mdrev-1.1.106-macos-arm64.tar.gz"
+  version "1.1.106"
+  sha256 "603916794f4e3ef9c60a983036e1e37cb94f0c41835f7925df983b733f2a2a6d"
   license all_of: ["MIT", "OFL-1.1"]
 
   # macOS only, Ventura or later: Node 24's own builds run on macOS 13.5 or later
@@ -21,12 +21,12 @@ class Mdrev < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/tanghong123/homebrew-tap/releases/download/mdrev-1.1.105/mdrev-1.1.105-macos-arm64.tar.gz"
-      sha256 "504d4920f065270d755515c1e5d9a964d2f891fa48edbce58eb219f6893a78e9"
+      url "https://github.com/tanghong123/homebrew-tap/releases/download/mdrev-1.1.106/mdrev-1.1.106-macos-arm64.tar.gz"
+      sha256 "603916794f4e3ef9c60a983036e1e37cb94f0c41835f7925df983b733f2a2a6d"
     end
     on_intel do
-      url "https://github.com/tanghong123/homebrew-tap/releases/download/mdrev-1.1.105/mdrev-1.1.105-macos-x64.tar.gz"
-      sha256 "b15048597f7e67f34f6b922d1b0408d410c47e344572a262af3ab48e4d6a5e4f"
+      url "https://github.com/tanghong123/homebrew-tap/releases/download/mdrev-1.1.106/mdrev-1.1.106-macos-x64.tar.gz"
+      sha256 "91db8cdec612d06d3b6fd5dfe62d9bf09c75a604e2b37182abe806e647c246d0"
     end
   end
 
