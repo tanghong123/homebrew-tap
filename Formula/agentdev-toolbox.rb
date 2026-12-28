@@ -1,8 +1,8 @@
 class AgentdevToolbox < Formula
   desc "Scripts a Mac for coding agents is set up from: bootstrap, power, cleanup"
   homepage "https://github.com/tanghong123/homebrew-tap"
-  url "https://github.com/tanghong123/homebrew-tap/releases/download/agentdev-toolbox-0.7.130/agentdev-toolbox-0.7.130.tar.gz"
-  sha256 "cb8f890e353105cc43ef70ccebcf229dff09787c99c70e2472fa78ca976c20ff"
+  url "https://github.com/tanghong123/homebrew-tap/releases/download/agentdev-toolbox-0.7.131/agentdev-toolbox-0.7.131.tar.gz"
+  sha256 "c649e7b9b07220c835da50bd9c43802e1fc012978a50632b79ed0f63f087a03b"
 
   depends_on :macos
 
