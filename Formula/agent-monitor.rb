@@ -1,29 +1,29 @@
 class AgentMonitor < Formula
   desc "Every AI-agent session on this machine, one page, over loopback HTTP"
   homepage "https://github.com/tanghong123/claude-replay"
-  version "1.730.0"
+  version "1.731.0"
   license "MIT"
   head "https://github.com/tanghong123/claude-replay.git", branch: "main"
 
   on_macos do
     on_arm do
-      url "https://github.com/tanghong123/claude-replay/releases/download/v1.730.0/agent-monitor-aarch64-apple-darwin.tar.gz"
-      sha256 "c98a8fcfd77eb244353281c3a8dd283270c0e56e70932174402849069c2eb56e"
+      url "https://github.com/tanghong123/claude-replay/releases/download/v1.731.0/agent-monitor-aarch64-apple-darwin.tar.gz"
+      sha256 "5d813eec9e156b375dcf933d6d239264b69c157af219f4716ef54c19dbf5b42c"
     end
     on_intel do
-      url "https://github.com/tanghong123/claude-replay/releases/download/v1.730.0/agent-monitor-x86_64-apple-darwin.tar.gz"
-      sha256 "8aa932a14a2aa4e7a55fc12ab8ad79f43b8930de7ce95aca87953940bd301555"
+      url "https://github.com/tanghong123/claude-replay/releases/download/v1.731.0/agent-monitor-x86_64-apple-darwin.tar.gz"
+      sha256 "d92314426d0526e78f0ba600484781c10132a086f6ef23d740505189aeacb377"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/tanghong123/claude-replay/releases/download/v1.730.0/agent-monitor-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "a1ddc92769e2ab38d112bc7e5ea3b4facfe1eba99e0f8fe5a07a05cff4bbf84c"
+      url "https://github.com/tanghong123/claude-replay/releases/download/v1.731.0/agent-monitor-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "ede75968d5dd82c1e0d9bb1a9c6eb9152f737e5a70b25fa9be9de82de5dd408e"
     end
     on_intel do
-      url "https://github.com/tanghong123/claude-replay/releases/download/v1.730.0/agent-monitor-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "90ba7d316a3b14645399db817367f056f0640dac3d9d6def19e399f70e3bbf4b"
+      url "https://github.com/tanghong123/claude-replay/releases/download/v1.731.0/agent-monitor-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "d2b3591d4ebf08bcd48068cd8515b8cf4782fe39e4073fb4d5d91d1758cd2e04"
     end
   end
 
