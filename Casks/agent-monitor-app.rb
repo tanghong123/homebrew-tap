@@ -1,6 +1,6 @@
 cask "agent-monitor-app" do
-  version "20261230.1615"
-  sha256 "9447551209927945b12aa676ce2fc637e2370c513ec788c8b4ad830ee9e947ba"
+  version "20261231.554"
+  sha256 "8ff223ce449953cefaf9953d425f4f34fbb095f87a162d944fbd5bb320791bc7"
 
   # The app's source is private, so its finished build is on this public tap's Releases, as Crux's is.
   url "https://github.com/tanghong123/homebrew-tap/releases/download/agent-monitor-app-#{version}/agent-monitor-app-#{version}.zip"
